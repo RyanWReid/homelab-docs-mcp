@@ -1,0 +1,17 @@
+[Unit]
+Description=Homelab Docs MCP Server
+After=network.target
+
+[Service]
+Type=simple
+Environment=REPO_URL=https://github.com/ryanwreid/homelab.git
+Environment=REPO_DIR=/opt/homelab-docs
+Environment=PULL_INTERVAL=300
+ExecStart=/usr/bin/mcp-proxy --port 8016 -- node /opt/homelab-docs-mcp/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
